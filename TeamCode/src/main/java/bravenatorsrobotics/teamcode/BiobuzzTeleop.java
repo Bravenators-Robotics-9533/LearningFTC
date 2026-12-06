@@ -12,7 +12,7 @@ import com.nickfanelli.biobuzz.gamepad.FtcGamePad;
 @TeleOp(name="BiobuzzTeleop", group="nickfanelli.teaching")
 public class BiobuzzTeleop extends AbstractTeleop {
 
-    private static final double LAUNCHER_VELOCITY = 1045; // rpm =
+    private static final double LAUNCHER_VELOCITY = 1150; // rpm =
 
     private final MecanumDrive drive;
 
@@ -21,11 +21,8 @@ public class BiobuzzTeleop extends AbstractTeleop {
     private DcMotorEx intakeMotor;
     private DcMotorEx launcherMotor;
     private DcMotorEx secondaryIntakeMotor;
-
-    private Servo lcServo;
-
-    private Servo tailServo;
-
+    private Servo doorServo;
+    private Servo flowerServo;
     public BiobuzzTeleop() {
         this.drive = new MecanumDrive();
     }
@@ -40,13 +37,13 @@ public class BiobuzzTeleop extends AbstractTeleop {
 
         this.launcherMotor = super.hardwareMap.get(DcMotorEx.class, "launcher");
         this.launcherMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        this.lcServo = super.hardwareMap.get(Servo.class, "lcServo");
+
 
         this.drive.initializeDrive(super.hardwareMap, false, true, true, true);
         this.mecanumDriveControl = new MecanumDriveTeleopControl(this, this.drive);
 
-        this.tailServo = super.hardwareMap.get(Servo.class, "tail");
-
+        this.doorServo = super.hardwareMap.get(Servo.class, "door");
+        this.flowerServo = super.hardwareMap.get(Servo.class, "flower");
     }
 
     @Override
@@ -62,11 +59,9 @@ public class BiobuzzTeleop extends AbstractTeleop {
         // First
         if(gamepad2.dpad_down) {
             this.secondaryIntakeMotor.setPower(-1.0);
-            this.lcServo.setPosition(1.0);
             this.intakeMotor.setPower(-1.0);
         } else if(!gamepad2.right_bumper) {
             this.secondaryIntakeMotor.setPower(0.0);
-            this.lcServo.setPosition(0.5);
             this.intakeMotor.setPower(0.0);
         }
 
@@ -78,10 +73,8 @@ public class BiobuzzTeleop extends AbstractTeleop {
 
         if(gamepad2.right_bumper) {
             this.launcherMotor.setVelocity(LAUNCHER_VELOCITY);
-            this.lcServo.setPosition(0.0);
         } else {
             this.launcherMotor.setPower(0.0);
-            this.lcServo.setPosition(0.5);
         }
 
         if(gamepad2.dpad_left) {
@@ -90,6 +83,11 @@ public class BiobuzzTeleop extends AbstractTeleop {
             this.secondaryIntakeMotor.setPower(0.0);
         }
 
+        this.doorServo.setPosition(gamepad1.a ? 0.25 : 0.9);
+        this.flowerServo.setPosition(gamepad1.y ? 0.0 : 1.0 );
+
+
+
     }
 
     @Override
@@ -97,23 +95,9 @@ public class BiobuzzTeleop extends AbstractTeleop {
 
     }
 
-    private boolean isTailToggled = false;
-
     @Override
     public void onOperatorGamePadEvent(int button, boolean isPressed) {
 
-        switch(button) {
-
-            case FtcGamePad.GAMEPAD_Y:
-
-                if (isPressed) {
-                    this.tailServo.setPosition(isTailToggled ? 0.25 : 0.9);
-                    isTailToggled = !isTailToggled;
-                }
-
-                break;
-
-        }
 
     }
 
