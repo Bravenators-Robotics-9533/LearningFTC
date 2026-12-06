@@ -12,7 +12,7 @@ import com.nickfanelli.biobuzz.gamepad.FtcGamePad;
 @TeleOp(name="BiobuzzTeleop", group="nickfanelli.teaching")
 public class BiobuzzTeleop extends AbstractTeleop {
 
-    private static final double LAUNCHER_VELOCITY = 1150; // rpm =
+    private static final double LAUNCHER_VELOCITY = 1450; // rpm =
 
     private final MecanumDrive drive;
 
@@ -49,6 +49,8 @@ public class BiobuzzTeleop extends AbstractTeleop {
     @Override
     public void onWaitingForStart() {
 
+        this.doorServo.setPosition(0.5);
+
     }
 
     @Override
@@ -83,7 +85,7 @@ public class BiobuzzTeleop extends AbstractTeleop {
             this.secondaryIntakeMotor.setPower(0.0);
         }
 
-        this.doorServo.setPosition(gamepad1.a ? 0.25 : 0.9);
+        this.doorServo.setPosition(gamepad1.a ? 0.25 : 0.5);
         this.flowerServo.setPosition(gamepad1.y ? 0.0 : 1.0 );
 
 
