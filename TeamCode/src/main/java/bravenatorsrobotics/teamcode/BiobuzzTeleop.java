@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 @TeleOp(name="BiobuzzTeleop", group="nickfanelli.teaching")
 public class BiobuzzTeleop extends AbstractTeleop {
 
-    private static final double LAUNCHER_VELOCITY = 700; // rpm =
+    private static final double LAUNCHER_VELOCITY = 850; // rpm =
 
     private final MecanumDrive drive;
 
@@ -51,7 +51,7 @@ public class BiobuzzTeleop extends AbstractTeleop {
         this.intakeMotor.setPower(this.gamepad2.a ? 1.0 : 0.0);
 
         if(gamepad2.right_trigger_pressed) {
-            this.launcherMotor.setPower(1.0);
+            this.launcherMotor.setVelocity(LAUNCHER_VELOCITY);
         } else {
             this.launcherMotor.setPower(0.0);
         }
