@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 @Autonomous(name="Shooting Autonomous", group="nickfanelli.teaching")
 public class ShootingAutonomous extends AbstractAutonomous {
 
-    private static final double LAUNCHER_VELOCITY = 1450; // rpm
+    private static final double LAUNCHER_VELOCITY = 1362; // rpm
 
     private AutonomousMecanumDrive drive;
 
@@ -65,14 +65,14 @@ public class ShootingAutonomous extends AbstractAutonomous {
 
         this.drive.driveByInches(1.0, -10.0); // Back Up
 
-        waitMillis(2000);
+        waitMillis(1000);
 
         // Turn on all intake components
         this.doorServo.setPosition(0.1); // OPEN
         this.intakeMotor.setPower(1.0);
         this.secondaryIntakeMotor.setPower(1.0);
 
-        waitMillis(6500);
+        waitMillis(4500);
 
         // Turn off all intake components
         this.intakeMotor.setPower(0.0);
@@ -88,11 +88,32 @@ public class ShootingAutonomous extends AbstractAutonomous {
 
         this.drive.turnByDegrees(1.0, TurnDirection.CLOCKWISE, 90);
 
-        this.drive.driveByInches(1.0, 76.0); // Drive to Park Location
+        this.drive.driveByInches(1.0, 24); // Inches Forward
 
-        this.drive.turnByDegrees(1.0, TurnDirection.COUNTER_CLOCKWISE, 90);
+        this.drive.turnByDegrees(1.0, TurnDirection.COUNTER_CLOCKWISE, 90); // Turn to face
 
-        this.drive.driveByInches(1.0, 15.0); // Drive to Park Location
+        this.flowerServo.setPosition(0.0); // Drop Flower Servo
+
+        waitMillis(1000);
+
+        // Start Intaking
+        this.intakeMotor.setPower(1.0);
+        this.secondaryIntakeMotor.setPower(1.0);
+
+        this.drive.driveByInches(0.5, 18);
+
+        waitMillis(100);
+
+        this.drive.driveByInches(0.5, -1.0);
+
+        waitMillis(1500);
+
+        // Stop Intaking
+        this.intakeMotor.setPower(1.0);
+        this.secondaryIntakeMotor.setPower(1.0);
+
+        this.drive.driveByInches(1.0, -10.0);
+
     }
 
     @Override
